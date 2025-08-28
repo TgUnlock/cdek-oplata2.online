@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Онлайн-оплата</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Шапка на всю ширину -->
+  <header class="topbar" role="banner">
+    <h1 class="topbar__title">Онлайн-оплата</h1>
+  </header>
+
+  <div class="app">
+    <main class="card">
+      <div class="card__head">
+        <div>
+<div class="text--muted">
+  Оплата доступна: <span id="countdown">15:00</span>
+</div>          <div class="brand"><span class="brand__text"></span><span class="brand__text"></span></div>
+        </div>
+<img src="assets/img/cdek-pay.svg" alt="CDEK PAY" class="merchant-logo">
+      </div>
+
+      <h2 class="amount">1&nbsp;362,50&nbsp;₽</h2>
+
+      <section class="accordion" id="payment-methods">
+        <!-- СБП -->
+        <article class="acc" data-acc>
+         <button class="acc__btn" type="button" data-acc-btn aria-expanded="false">
+  <span class="acc__label">
+    <span class="acc__iconbox">
+      <img src="assets/img/sbp.png" alt="СБП" class="acc__title-icon acc__title-icon--sbp">
+    </span>
+    <span class="acc__text">Оплата через СБП</span>
+  </span>
+  <span class="acc__caret">⌄
+
+</span>
+</button>
+
+          <div class="acc__panel" data-acc-panel aria-hidden="true">
+            <div class="qrbox">Оплата через СБП временно недоступна</div>
+          </div>
+        </article>
+
+        <!-- ОПЛАТА КАРТОЙ (логотипы и форма внутри панели, заголовок всегда виден) -->
+        <article class="acc" data-acc>
+       <button class="acc__btn" type="button" data-acc-btn aria-expanded="false">
+  <span class="acc__label">
+   <span class="acc__iconbox">
+  <img src="assets/img/card.svg" alt="Карта" class="acc__title-icon">
+</span>
+<span class="acc__text">Оплата картой</span>
+
+  </span>
+  <span class="acc__caret">⌄
+
+</span>
+</button>
+
+          <div class="acc__panel" data-acc-panel aria-hidden="true">
+            <div class="pay-logos">
+  <span class="pay-badge"><img src="assets/img/mir.svg"         alt="МИР"        class="pay-badge__img"></span>
+  <span class="pay-badge"><img src="assets/img/mastercard.svg"  alt="Mastercard" class="pay-badge__img"></span>
+  <span class="pay-badge"><img src="assets/img/visa.svg"        alt="Visa"       class="pay-badge__img"></span>
+</div>
+
+
+
+            <form id="cardForm" class="form" novalidate>
+             <label class="form__field form__field--card-number">
+  <span class="form__input">
+    <input id="cardNumber" inputmode="numeric" placeholder="Номер карты" />
+  </span>
+</label>
+
+
+              
+
+   <div class="form__row">
+ <label class="form__field">
+    <span class="form__input">
+    <input id="exp" inputmode="numeric" placeholder="ММ/ГГ" />
+  </span>
+</label>
+
+<label class="form__field form__field--cvc">
+  <span class="form__input form__input--with-icon">
+    <input id="cvc" inputmode="numeric" placeholder="CVC" />
+    <span class="info-icon" data-tooltip="CVC — это 3-значный код безопасности на обороте вашей карты.">i</span>
+  </span>
+</label>
+
+ </div>
+
+<label class="form__field form__field--card-holder">
+  <span class="form__input">
+    <input id="holder" placeholder="Имя и фамилия как на карте" />
+    </span>
+      
+</label>
+
+
+             <button class="btn btn--primary" type="button" id="payBtn">ОПЛАТИТЬ</button>
+
+<p id="payError" class="form-error" hidden>Введите корректные данные.</p>
+
+
+              <p class="agreement-text">
+  Оплачивая, я осознаю, что ответственность за качество товаров и/или услуг лежит на продавце,  
+  и принимаю условия <a href="https://www.cdek.ru/ru/legal" target="_blank">соглашения</a>.
+</p>
+
+            </form>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
